@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>Student Success Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans Bengali','Segoe UI',sans-serif;background:#f0f4ff;max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+button,input,select{font-family:inherit;cursor:pointer}
+a{text-decoration:none}
+.hidden{display:none!important}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:4px}
+#notif{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#1f2937;color:#fff;padding:10px 22px;border-radius:24px;z-index:9999;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.35);display:none;max-width:90%;text-align:center}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fade{animation:fadeIn .3s ease}
+/* SCREENS */
+#scr-login{position:fixed;inset:0;background:linear-gradient(135deg,#1a56db,#0e9f6e);display:flex;align-items:center;justify-content:center;padding:24px;z-index:1000}
+#scr-app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:430px;margin:0 auto;overflow:hidden}
+/* HEADER */
+#app-hdr{flex-shrink:0;color:#fff;transition:background .3s}
+#hdr-home{padding:14px 16px 16px}
+#hdr-back{padding:14px 16px;display:flex;align-items:center;gap:10px}
+.bbtn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);border:none;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+/* CONTENT */
+#app-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:72px}
+/* BOTTOM NAV */
+#bnav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;height:64px;flex-shrink:0}
+#bnav button{flex:1;background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 0}
+.nico{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:background .2s}
+.nlbl{font-size:10px;font-weight:600;color:#9ca3af;transition:color .2s}
+/* MODAL */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:flex-end;justify-content:center}
+.modal-box{background:#f3f4f6;border-radius:24px 24px 0 0;padding:24px 20px 36px;width:100%;max-width:430px;animation:slideUp .3s ease}
+/* CARDS */
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.chiprow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chip{padding:8px 16px;border-radius:20px;border:2px solid #e5e7eb;background:#fff;font-weight:700;font-size:13px;white-space:nowrap;flex-shrink:0}
+/* MCQ */
+.mopt{width:100%;border-radius:12px;padding:11px 14px;margin-bottom:8px;text-align:left;font-size:14px;display:flex;align-items:center;gap:10px;font-weight:500;border:1.5px solid #e5e7eb;background:#f9fafb}
+.olbl{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+/* TOGGLE */
+.tsw{width:46px;height:26px;border-radius:13px;border:none;position:relative;transition:background .3s}
+.tdot{width:20px;height:20px;border-radius:50%;background:#fff;position:absolute;top:3px;transition:left .3s;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+/* CHAPTER ITEM */
+.chi{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;align-items:center;gap:12px;border:none;width:100%;text-align:left}
+/* VIDEO CARD */
+.vcard{display:flex;gap:12px;align-items:center;border:none;width:100%;text-align:left;background:#fff;border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.vthumb{width:80px;height:54px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#1a56db;position:relative;display:flex;align-items:center;justify-content:center}
+.vthumb img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.vplay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.3)}
+.vplay span{width:26px;height:26px;background:rgba(255,255,255,.95);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;padding-left:2px}
+</style>
+</head>
+<body>
+
+<div id="notif"></div>
+
+<!-- LOGIN -->
+<div id="scr-login">
+  <div style="background:#fff;border-radius:24px;padding:36px 28px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+    <div style="text-align:center;margin-bottom:24px">
+      <div id="l-ico" style="width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#1a56db,#0e9f6e);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 12px">🎓</div>
+      <h1 style="font-size:20px;font-weight:700;color:#111827">Student Success Academy</h1>
+      <p style="color:#6b7280;font-size:13px;margin-top:4px">SSC & HSC প্রস্তুতির সেরা প্ল্যাটফর্ম</p>
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="font-size:12px;font-weight:600;color:#374151;display:block;margin-bottom:5px">পূর্ণ নাম</label>
+      <input id="l-name" placeholder="আপনার নাম লিখুন" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #d1d5db;font-size:14px;outline:none">
+    </div>
+    <div style="margin-bottom:8px">
+      <label style="font-size:12px;font-weight:600;color:#374151;display:block;margin-bottom:5px">মোবাইল নম্বর</label>
+      <input id="l-mob" placeholder="01XXXXXXXXX" type="tel" maxlength="11" style="width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #d1d5db;font-size:14px;outline:none">
+    </div>
+    <p id="l-err" style="color:#e02424;font-size:12px;margin-bottom:8px;display:none"></p>
+    <button id="l-btn" style="width:100%;padding:14px;background:linear-gradient(135deg,#1a56db,#0e9f6e);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:700;margin-top:4px">শুরু করুন →</button>
+    <p style="text-align:center;color:#9ca3af;font-size:11px;margin-top:12px">লগইন করে আপনি শর্তাবলীতে সম্মত হচ্ছেন</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="scr-app" class="hidden">
+  <div id="app-hdr">
+    <!-- home header -->
+    <div id="hdr-home">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div id="u-av" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0"></div>
+          <div>
+            <div id="u-nm" style="font-weight:700;font-size:15px"></div>
+            <div id="u-st" style="font-size:11px;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.3)">৳141 OFF</div>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:8px">
+        <span>🔍</span><span style="opacity:.7;font-size:14px">MCQ সার্চ করুন...</span>
+      </div>
+    </div>
+    <!-- back header -->
+    <div id="hdr-back" class="hidden">
+      <button class="bbtn" onclick="goBack()">‹</button>
+      <div id="hdr-title" style="font-weight:700;font-size:16px;flex:1;line-height:1.3"></div>
+    </div>
+  </div>
+
+  <div id="app-body"></div>
+
+  <nav id="bnav">
+    <button onclick="navTo('home')">
+      <div class="nico" id="ni-home">🏠</div>
+      <span class="nlbl" id="nl-home">প্রশ্নব্যাংক</span>
+    </button>
+    <button onclick="navTo('exams')">
+      <div class="nico" id="ni-exams">📖</div>
+      <span class="nlbl" id="nl-exams">পরীক্ষা সমূহ</span>
+    </button>
+    <button onclick="navTo('sub')">
+      <div class="nico" id="ni-sub">👑</div>
+      <span class="nlbl" id="nl-sub">সাবস্ক্রিপশন</span>
+    </button>
+    <button onclick="navTo('more')">
+      <div class="nico" id="ni-more">👤</div>
+      <span class="nlbl" id="nl-more">আরও</span>
+    </button>
+  </nav>
+</div>
+
+<!-- QType Modal -->
+<div id="qmod" class="modal-bg hidden">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="width:40px;height:4px;background:#d1d5db;border-radius:4px;margin:0 auto 20px"></div>
+    <div id="qm-ico" style="width:64px;height:64px;border-radius:50%;background:#e8f0fe;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px">❓</div>
+    <h2 style="text-align:center;font-weight:800;font-size:20px;margin-bottom:6px">প্রশ্নের ধরন সিলেক্ট করুন</h2>
+    <p style="text-align:center;color:#6b7280;font-size:13px;margin-bottom:22px">কোন ধরনের প্রশ্ন অনুশীলন করতে চাছেন সিলেক্ট করুন</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <button onclick="openQPage('mcq')" style="background:#0e9f6e18;border:2px solid #0e9f6e30;border-radius:16px;padding:16px;text-align:center">
+        <div style="width:50px;height:50px;background:#0e9f6e;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:22px">☑️</div>
+        <div style="background:#0e9f6e20;display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;color:#0e9f6e;font-weight:700;margin-bottom:6px">বহু নির্বাচনী</div>
+        <div style="font-weight:800;font-size:15px">MCQ প্রশ্ন</div>
+        <div style="margin-top:10px;background:#0e9f6e;color:#fff;border-radius:10px;padding:8px;font-size:13px;font-weight:700">শুরু করুন ↗</div>
+      </button>
+      <button id="cq-btn" onclick="openQPage('cq')" style="border:2px solid rgba(26,86,219,.25);border-radius:16px;padding:16px;text-align:center;background:#1a56db10">
+        <div style="width:50px;height:50px;background:#1a56db;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-size:22px">✏️</div>
+        <div style="background:#1a56db20;display:inline-block;padding:2px 10px;border-radius:10px;font-size:11px;color:#1a56db;font-weight:700;margin-bottom:6px">সৃজনশীল</div>
+        <div style="font-weight:800;font-size:15px">CQ প্রশ্ন</div>
+        <div style="margin-top:10px;background:#1a56db;color:#fff;border-radius:10px;padding:8px;font-size:13px;font-weight:700">শুরু করুন ↗</div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymod" class="modal-bg hidden">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div style="width:40px;height:4px;background:#d1d5db;border-radius:4px;margin:0 auto 16px"></div>
+    <h2 style="text-align:center;font-weight:800;font-size:18px;margin-bottom:6px">পেমেন্ট পদ্ধতি নির্বাচন করুন</h2>
+    <p style="text-align:center;color:#6b7280;font-size:13px;margin-bottom:20px">আপনার পছন্দের মাধ্যমে পেমেন্ট করুন</p>
+    <div id="pay-amount" style="background:#e8f0fe;border-radius:14px;padding:14px;text-align:center;margin-bottom:16px">
+      <div style="font-size:13px;color:#6b7280">পরিমাণ</div>
+      <div id="pay-amt-val" style="font-size:24px;font-weight:800;color:#1a56db">৳ 399</div>
+    </div>
+    ${['bkash','bank','card'].map((m,i)=>`
+    <button onclick="payClick('${m}')" style="width:100%;background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+      <div style="width:44px;height:44px;border-radius:12px;background:${m==='bkash'?'#e2136e':m==='bank'?'#1a56db':'#0e9f6e'};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">${m==='bkash'?'🅱️':m==='bank'?'🏦':'💳'}</div>
+      <div style="flex:1;text-align:left">
+        <div style="font-weight:700;font-size:15px">${m==='bkash'?'bKash':m==='bank'?'ব্যাংক ট্রান্সফার':'ক্রেডিট / ডেবিট কার্ড'}</div>
+        <div style="font-size:12px;color:#6b7280">${m==='bkash'?'মোবাইল ব্যাংকিং':m==='bank'?'সরাসরি ব্যাংক পেমেন্ট':'Visa, Mastercard, AMEX'}</div>
+      </div>
+      <div style="color:#9ca3af;font-size:18px">›</div>
+    </button>`).join('')}
+    <button onclick="closePayMod()" style="width:100%;background:#f3f4f6;color:#374151;border:none;border-radius:14px;padding:13px;font-weight:600;margin-top:4px">বাতিল করুন</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const THEMES = {
+  blue:{p:"#1a56db",d:"#1341a8",l:"#e8f0fe",n:"নীল"},
+  green:{p:"#0e9f6e",d:"#057a55",l:"#d1fae5",n:"সবুজ"},
+  red:{p:"#e02424",d:"#b91c1c",l:"#fee2e2",n:"লাল"},
+  purple:{p:"#7c3aed",d:"#5b21b6",l:"#ede9fe",n:"বেগুনি"},
+  orange:{p:"#d97706",d:"#b45309",l:"#fef3c7",n:"কমলা"},
+  teal:{p:"#0694a2",d:"#047481",l:"#e0f2fe",n:"টিল"},
+};
+
+const COUPONS={"T123":30,"T2015":50,"T2025":70,"T90":90,"T2011":100};
+
+const SUBS_LIST=[
+  {id:"bangla1",n:"Bangla",t:"1st Paper",c:"#1a56db",e:"📖"},
+  {id:"bangla2",n:"Bangla",t:"2nd Paper",c:"#0e9f6e",e:"✍️"},
+  {id:"english1",n:"English",t:"1st Paper",c:"#7c3aed",e:"🔤"},
+  {id:"english2",n:"English",t:"2nd Paper",c:"#e02424",e:"📝"},
+  {id:"math",n:"Mathematics",c:"#d97706",e:"➗"},
+  {id:"ict",n:"ICT",c:"#0694a2",e:"💻"},
+  {id:"finance",n:"Finance & Banking",c:"#1a56db",e:"💰"},
+  {id:"accounting",n:"Accounting",c:"#0e9f6e",e:"📊"},
+  {id:"business",n:"Business Entrepreneurship",c:"#1a56db",e:"🏢"},
+  {id:"science",n:"Science",c:"#0e9f6e",e:"🔬"},
+  {id:"homescience",n:"Home Science",c:"#7c3aed",e:"🏠"},
+  {id:"agri",n:"Agriculture Studies",c:"#e02424",e:"🌾"},
+];
+
+const CHAPTERS = {
+  bangla1:[
+    {id:"prattupkar",n:"প্রত্যুপকার",au:"ঈশ্বরচন্দ্র বিদ্যাসাগর",tp:"গদ্য",vids:[{t:"প্রত্যুপকার সম্পূর্ণ আলোচনা | SSC বাংলা",v:"p7tWdzzsJzo"},{t:"প্রত্যুপকার MCQ সমাধান ২০২৫",v:"ZVk5GNlDd6Y"}]},
+    {id:"fuler",n:"ফুলের বিবাহ",au:"বঙ্কিমচন্দ্র চট্টোপাধ্যায়",tp:"গদ্য",vids:[{t:"ফুলের বিবাহ আলোচনা | SSC বাংলা",v:"mFUBZXk5A80"}]},
+    {id:"subha",n:"সুভা",au:"রবীন্দ্রনাথ ঠাকুর",tp:"গদ্য",vids:[{t:"সুভা গল্পের বিস্তারিত আলোচনা | SSC",v:"QjV7vr4vA2I"},{t:"সুভা MCQ ও CQ সমাধান ২০২৫",v:"NbX9TF30hXc"}]},
+    {id:"library",n:"লাইব্রেরি",au:"রবীন্দ্রনাথ ঠাকুর",tp:"গদ্য",vids:[{t:"লাইব্রেরি প্রবন্ধ আলোচনা | SSC",v:"VxKSjJbhfnA"}]},
+    {id:"boipoda",n:"বই পড়া",au:"প্রমথ চৌধুরী",tp:"প্রবন্ধ",vids:[{t:"বই পড়া প্রবন্ধের আলোচনা | SSC",v:"9aTHNVCRnIo"},{t:"বই পড়া MCQ সমাধান",v:"mFUBZXk5A80"}]},
+    {id:"abhagir",n:"অভাগীর স্বর্গ",au:"শরৎচন্দ্র চট্টোপাধ্যায়",tp:"গদ্য",vids:[{t:"অভাগীর স্বর্গ গল্পের আলোচনা | SSC",v:"Jb6A8KLbmAQ"}]},
+    {id:"nireeha",n:"নীরব বাঙালি",au:"রোকেয়া সাখাওয়াত হোসেন",tp:"প্রবন্ধ",vids:[{t:"নীরব বাঙালি প্রবন্ধ আলোচনা | SSC",v:"DzPz3JGfuqI"}]},
+    {id:"pullisahitya",n:"পল্লিসাহিত্য",au:"মুহম্মদ শহীদুল্লাহ",tp:"প্রবন্ধ",vids:[{t:"পল্লিসাহিত্য প্রবন্ধ আলোচনা | SSC",v:"NhQR5j2C2Ys"}]},
+    {id:"uddam",n:"উদ্যম ও পরিশ্রম",au:"মোহাম্মদ লুৎফর রহমান",tp:"প্রবন্ধ",vids:[{t:"উদ্যম ও পরিশ্রম আলোচনা | SSC",v:"ePyDHvLnYsI"}]},
+    {id:"amaat",n:"আম-আঁটির ভেঁপু",au:"বিভূতিভূষণ বন্দ্যোপাধ্যায়",tp:"উপন্যাসের অংশ",vids:[{t:"আম-আঁটির ভেঁপু সম্পূর্ণ আলোচনা | SSC",v:"Xm1PzFlg5Ik"},{t:"আম-আঁটির ভেঁপু MCQ সমাধান",v:"Jb6A8KLbmAQ"}]},
+    {id:"manush",n:"মানুষ মুহম্মদ (স.)",au:"মোহাম্মদ ওয়াজেদ আলী",tp:"প্রবন্ধ",vids:[{t:"মানুষ মুহম্মদ (স.) প্রবন্ধ আলোচনা | SSC",v:"Ld3HEHkKEMI"},{t:"মানুষ মুহম্মদ MCQ সমাধান",v:"5gBQz4nTiKA"}]},
+    {id:"nimgach",n:"নিমগাছ",au:"বনফুল",tp:"গল্প",vids:[{t:"নিমগাছ গল্পের আলোচনা ও MCQ",v:"DzPz3JGfuqI"},{t:"নিমগাছ CQ সমাধান",v:"QCm9KiyBd-M"}]},
+    {id:"shikkha",n:"শিক্ষা ও মনুষ্যত্ব",au:"মোতাহের হোসেন চৌধুরী",tp:"প্রবন্ধ",vids:[{t:"শিক্ষা ও মনুষ্যত্ব বিস্তারিত আলোচনা | SSC",v:"NhQR5j2C2Ys"},{t:"শিক্ষা ও মনুষ্যত্ব MCQ CQ সমাধান",v:"ePyDHvLnYsI"}]},
+    {id:"probas",n:"প্রবাস বন্ধু",au:"সৈয়দ মুজতবা আলী",tp:"প্রবন্ধ",vids:[{t:"প্রবাস বন্ধু প্রবন্ধ আলোচনা | SSC",v:"VxKSjJbhfnA"}]},
+    {id:"momtadi",n:"মমতাদি",au:"মানিক বন্দ্যোপাধ্যায়",tp:"গল্প",vids:[{t:"মমতাদি গল্পের আলোচনা | SSC",v:"k0nI4fXl5Zs"},{t:"মমতাদি MCQ ও CQ সমাধান",v:"1gETU_f6bRk"}]},
+    {id:"bonmanush",n:"বনমানুষ",au:"আবু ইসহাক",tp:"গল্প",vids:[{t:"বনমানুষ গল্পের আলোচনা | SSC",v:"ZVk5GNlDd6Y"}]},
+    {id:"ekattorer",n:"একাত্তরের দিনগুলি",au:"জাহানারা ইমাম",tp:"গদ্য",vids:[{t:"একাত্তরের দিনগুলি আলোচনা | SSC",v:"oPDgqtxc9oA"}]},
+    {id:"bahipir",n:"বহিপীর",au:"সৈয়দ ওয়ালীউল্লাহ",tp:"নাটক",vids:[{t:"বহিপীর নাটকের সম্পূর্ণ আলোচনা | SSC",v:"6xt2TJG6rPA"},{t:"বহিপীর MCQ সমাধান ২০২৫",v:"PKQM4AoA-0o"},{t:"বহিপীর CQ সৃজনশীল সমাধান",v:"MjyL7JEUDaA"}]},
+    {id:"kakatarua",n:"কাকতাড়ুয়া",au:"সেলিনা হোসেন",tp:"উপন্যাস",vids:[{t:"কাকতাড়ুয়া উপন্যাসের আলোচনা | SSC",v:"Wq9_7Jp80Nc"},{t:"কাকতাড়ুয়া MCQ CQ সমাধান",v:"mGl3Ni0cVAw"}]},
+  ],
+  accounting:[
+    {id:"ac1",n:"অধ্যায় ১: হিসাববিজ্ঞান পরিচিতি",tp:"হিসাববিজ্ঞান",vids:[{t:"হিসাববিজ্ঞান পরিচিতি | SSC অধ্যায় ১",v:"9K2UgDxf4k4"},{t:"হিসাববিজ্ঞান পরিচিতি MCQ সমাধান",v:"LxoJ2gGpnSE"}]},
+    {id:"ac2",n:"অধ্যায় ২: লেনদেন",tp:"হিসাববিজ্ঞান",vids:[{t:"লেনদেন অধ্যায় ২ আলোচনা | SSC",v:"OiQEMrmFkAE"},{t:"লেনদেন MCQ সমাধান",v:"sNm2PCrO-tU"}]},
+    {id:"ac3",n:"অধ্যায় ৩: দুতরফা দাখিলা পদ্ধতি",tp:"হিসাববিজ্ঞান",vids:[{t:"দুতরফা দাখিলা পদ্ধতি | SSC হিসাব",v:"KT4w5Uh7mHs"}]},
+    {id:"ac4",n:"অধ্যায় ৪: মূলধন ও মুনাফা জাতীয় লেনদেন",tp:"হিসাববিজ্ঞান",vids:[{t:"মূলধন ও মুনাফা জাতীয় লেনদেন | SSC",v:"LV4-pXMpbXU"}]},
+    {id:"ac5",n:"অধ্যায় ৫: হিসাব",tp:"হিসাববিজ্ঞান",vids:[{t:"হিসাব অধ্যায় ৫ | SSC হিসাববিজ্ঞান",v:"B7lOANKyAb4"},{t:"হিসাব MCQ সমাধান ২০২৫",v:"c5J4RlHiKoY"}]},
+    {id:"ac6",n:"অধ্যায় ৬: জাবেদা",tp:"হিসাববিজ্ঞান",vids:[{t:"জাবেদা সম্পূর্ণ আলোচনা | SSC হিসাব",v:"qBCH2uZuZdA"},{t:"জাবেদা MCQ CQ সমাধান",v:"tJTFEt5_bC4"}]},
+    {id:"ac7",n:"অধ্যায় ৭: খতিয়ান",tp:"হিসাববিজ্ঞান",vids:[{t:"খতিয়ান অধ্যায় ৭ | SSC হিসাববিজ্ঞান",v:"7ZB84ZCvJkA"},{t:"খতিয়ান MCQ সমাধান",v:"HpTMVbMcFcQ"}]},
+    {id:"ac8",n:"অধ্যায় ৮: নগদান বই",tp:"হিসাববিজ্ঞান",vids:[{t:"নগদান বই সম্পূর্ণ আলোচনা | SSC",v:"9K2UgDxf4k4"}]},
+    {id:"ac9",n:"অধ্যায় ৯: রেওয়ামিল",tp:"হিসাববিজ্ঞান",vids:[{t:"রেওয়ামিল সম্পূর্ণ আলোচনা | SSC",v:"OiQEMrmFkAE"},{t:"রেওয়ামিল MCQ CQ সমাধান",v:"sNm2PCrO-tU"}]},
+    {id:"ac10",n:"অধ্যায় ১০: আর্থিক বিবরণী",tp:"হিসাববিজ্ঞান",vids:[{t:"আর্থিক বিবরণী অধ্যায় ১০ | SSC",v:"KT4w5Uh7mHs"}]},
+    {id:"ac11",n:"অধ্যায় ১১: পণ্যের ক্রয়মূল্য, উৎপাদন ব্যয় ও বিক্রয়মূল্য",tp:"হিসাববিজ্ঞান",vids:[{t:"ক্রয়মূল্য উৎপাদন ব্যয় | SSC হিসাব",v:"LV4-pXMpbXU"}]},
+    {id:"ac12",n:"অধ্যায় ১২: পারিবারিক ও আত্মকর্মসংস্থানমূলক উদ্যোগের হিসাব",tp:"হিসাববিজ্ঞান",vids:[{t:"পারিবারিক উদ্যোগের হিসাব | SSC",v:"eI4an8aSsgw"}]},
+  ],
+  business:[
+    {id:"bs1",n:"অধ্যায় ১: ব্যবসায় পরিচিতি",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"ব্যবসায় পরিচিতি অধ্যায় ১ | SSC",v:"9K2UgDxf4k4"}]},
+    {id:"bs2",n:"অধ্যায় ২: ব্যবসায় উদ্যোগ ও উদ্যোক্তা",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"ব্যবসায় উদ্যোগ ও উদ্যোক্তা | SSC",v:"OiQEMrmFkAE"}]},
+    {id:"bs3",n:"অধ্যায় ৩: আত্মকর্মসংস্থান",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"আত্মকর্মসংস্থান অধ্যায় ৩ | SSC",v:"KT4w5Uh7mHs"}]},
+    {id:"bs4",n:"অধ্যায় ৪: মালিকানার ভিত্তিতে ব্যবসায়",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"মালিকানার ভিত্তিতে ব্যবসায় | SSC",v:"LV4-pXMpbXU"}]},
+    {id:"bs5",n:"অধ্যায় ৫: ব্যবসায়ের আইনগত দিক",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"ব্যবসায়ের আইনগত দিক | SSC",v:"eI4an8aSsgw"}]},
+    {id:"bs6",n:"অধ্যায় ৬: ব্যবসায়ের পরিকল্পনা",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"ব্যবসায়ের পরিকল্পনা অধ্যায় ৬ | SSC",v:"B7lOANKyAb4"}]},
+    {id:"bs7",n:"অধ্যায় ৭: বাংলাদেশের শিল্প",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"বাংলাদেশের শিল্প অধ্যায় ৭ | SSC",v:"c5J4RlHiKoY"}]},
+    {id:"bs8",n:"অধ্যায় ৮: ব্যবসায় প্রতিষ্ঠানের ব্যবস্থাপনা",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"ব্যবসায় ব্যবস্থাপনা অধ্যায় ৮ | SSC",v:"qBCH2uZuZdA"}]},
+    {id:"bs9",n:"অধ্যায় ৯: বিপণন",tp:"ব্যবসায় উদ্যোগ",vids:[{t:"বিপণন অধ্যায় ৯ | SSC ব্যবসায় উদ্যোগ",v:"tJTFEt5_bC4"}]},
+  ],
+  finance:[
+    {id:"fn1",n:"অধ্যায় ১: অর্থায়ন ও ব্যবসায় অর্থায়ন",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"অর্থায়ন পরিচিতি | SSC ফিন্যান্স অধ্যায় ১",v:"9K2UgDxf4k4"}]},
+    {id:"fn2",n:"অধ্যায় ২: অর্থায়নের উৎস",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"অর্থায়নের উৎস অধ্যায় ২ | SSC",v:"OiQEMrmFkAE"}]},
+    {id:"fn3",n:"অধ্যায় ৩: অর্থের সময়মূল্য",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"অর্থের সময়মূল্য | SSC ফিন্যান্স",v:"KT4w5Uh7mHs"}]},
+    {id:"fn4",n:"অধ্যায় ৪: ঝুঁকি ও অনিশ্চয়তা",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"ঝুঁকি ও অনিশ্চয়তা | SSC ফিন্যান্স",v:"LV4-pXMpbXU"}]},
+    {id:"fn5",n:"অধ্যায় ৫: মূলধনী আয়-ব্যয় প্রাক্কলন",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"মূলধনী আয়-ব্যয় প্রাক্কলন | SSC",v:"eI4an8aSsgw"}]},
+    {id:"fn6",n:"অধ্যায় ৬: মূলধন ব্যয়",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"মূলধন ব্যয় অধ্যায় ৬ | SSC ফিন্যান্স",v:"B7lOANKyAb4"}]},
+    {id:"fn7",n:"অধ্যায় ৭: শেয়ার, বন্ড ও ডিবেঞ্চার",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"শেয়ার বন্ড ডিবেঞ্চার | SSC ফিন্যান্স",v:"c5J4RlHiKoY"}]},
+    {id:"fn8",n:"অধ্যায় ৮: মুদ্রা, ব্যাংক ও ব্যাংকিং",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"মুদ্রা ব্যাংক ও ব্যাংকিং | SSC",v:"qBCH2uZuZdA"}]},
+    {id:"fn9",n:"অধ্যায় ৯: ব্যাংকিং ব্যবসায় ও তার ধরন",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"ব্যাংকিং ব্যবসায় | SSC ফিন্যান্স অধ্যায় ৯",v:"tJTFEt5_bC4"}]},
+    {id:"fn10",n:"অধ্যায় ১০: বাণিজ্যিক ব্যাংক ও তার পরিচিতি",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"বাণিজ্যিক ব্যাংক | SSC ফিন্যান্স",v:"7ZB84ZCvJkA"}]},
+    {id:"fn11",n:"অধ্যায় ১১: ব্যাংকের আমানত",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"ব্যাংকের আমানত অধ্যায় ১১ | SSC",v:"HpTMVbMcFcQ"}]},
+    {id:"fn12",n:"অধ্যায় ১২: ব্যাংক ও গ্রাহক",tp:"ফিন্যান্স ও ব্যাংকিং",vids:[{t:"ব্যাংক ও গ্রাহক অধ্যায় ১২ | SSC",v:"9K2UgDxf4k4"}]},
+  ],
+  math:[
+    {id:"m1",n:"অধ্যায় ১: বাস্তব সংখ্যা",tp:"গণিত",vids:[{t:"বাস্তব সংখ্যা অধ্যায় ১ | SSC গণিত",v:"LxoJ2gGpnSE"}]},
+    {id:"m2",n:"অধ্যায় ২: সেট ও ফাংশন",tp:"গণিত",vids:[{t:"সেট ও ফাংশন সম্পূর্ণ আলোচনা | SSC গণিত",v:"OiQEMrmFkAE"},{t:"সেট MCQ সমাধান ২০২৫",v:"sNm2PCrO-tU"}]},
+    {id:"m3",n:"অধ্যায় ৩: বীজগাণিতিক রাশি",tp:"গণিত",vids:[{t:"বীজগাণিতিক রাশি | SSC Math",v:"KT4w5Uh7mHs"},{t:"বীজগণিত MCQ সমাধান",v:"iB6uq8P_8UU"}]},
+    {id:"m4",n:"অধ্যায় ৪: সূচক ও লগারিদম",tp:"গণিত",vids:[{t:"সূচক ও লগারিদম | SSC গণিত",v:"LV4-pXMpbXU"}]},
+    {id:"m5",n:"অধ্যায় ৫: এক চলকবিশিষ্ট সমীকরণ",tp:"গণিত",vids:[{t:"এক চলকের সমীকরণ | SSC গণিত",v:"B7lOANKyAb4"}]},
+    {id:"m6",n:"অধ্যায় ৬: রেখা, কোণ ও ত্রিভুজ",tp:"গণিত",vids:[{t:"রেখা কোণ ত্রিভুজ | SSC গণিত",v:"c5J4RlHiKoY"}]},
+    {id:"m7",n:"অধ্যায় ৭: ব্যাবহারিক জ্যামিতি",tp:"গণিত",vids:[{t:"ব্যাবহারিক জ্যামিতি | SSC গণিত",v:"qBCH2uZuZdA"}]},
+    {id:"m8",n:"অধ্যায় ৮: বৃত্ত",tp:"গণিত",vids:[{t:"বৃত্ত সম্পূর্ণ আলোচনা | SSC গণিত",v:"tJTFEt5_bC4"},{t:"বৃত্তের MCQ সমাধান ২০২৫",v:"7ZB84ZCvJkA"}]},
+    {id:"m9",n:"অধ্যায় ৯: ত্রিকোণমিতিক অনুপাত",tp:"গণিত",vids:[{t:"ত্রিকোণমিতি অধ্যায় ৯ | SSC গণিত",v:"p7tWdzzsJzo"},{t:"ত্রিকোণমিতি MCQ সমাধান",v:"HpTMVbMcFcQ"}]},
+    {id:"m10",n:"অধ্যায় ১০: দূরত্ব ও উচ্চতা",tp:"গণিত",vids:[{t:"দূরত্ব ও উচ্চতা | SSC গণিত",v:"eI4an8aSsgw"}]},
+    {id:"m11",n:"অধ্যায় ১১: বীজগাণিতিক অনুপাত ও সমানুপাত",tp:"গণিত",vids:[{t:"বীজগাণিতিক অনুপাত | SSC গণিত",v:"B7lOANKyAb4"}]},
+    {id:"m12",n:"অধ্যায় ১২: দুই চলকবিশিষ্ট সহসমীকরণ",tp:"গণিত",vids:[{t:"দুই চলকের সমীকরণ | SSC গণিত",v:"c5J4RlHiKoY"}]},
+    {id:"m13",n:"অধ্যায় ১৩: সসীম ধারা",tp:"গণিত",vids:[{t:"সসীম ধারা অধ্যায় ১৩ | SSC গণিত",v:"qBCH2uZuZdA"}]},
+    {id:"m14",n:"অধ্যায় ১৪: অনুপাত, সদৃশতা ও প্রতিসমতা",tp:"গণিত",vids:[{t:"অনুপাত সদৃশতা | SSC গণিত",v:"tJTFEt5_bC4"}]},
+    {id:"m15",n:"অধ্যায় ১৫: ক্ষেত্রফল সম্পর্কিত উপপাদ্য ও সম্পাদ্য",tp:"গণিত",vids:[{t:"ক্ষেত্রফল উপপাদ্য | SSC গণিত",v:"9K2UgDxf4k4"}]},
+    {id:"m16",n:"অধ্যায় ১৬: পরিমিতি",tp:"গণিত",vids:[{t:"পরিমিতি সম্পূর্ণ আলোচনা | SSC গণিত",v:"OiQEMrmFkAE"},{t:"পরিমিতি MCQ সমাধান ২০২৫",v:"KT4w5Uh7mHs"}]},
+    {id:"m17",n:"অধ্যায় ১৭: পরিসংখ্যান",tp:"গণিত",vids:[{t:"পরিসংখ্যান | SSC গণিত অধ্যায় ১৭",v:"LV4-pXMpbXU"},{t:"পরিসংখ্যান MCQ সমাধান",v:"eI4an8aSsgw"}]},
+  ],
+  science:[
+    {id:"sc1",n:"অধ্যায় ১: উন্নততর জীবনধারা",tp:"বিজ্ঞান",vids:[{t:"উন্নততর জীবনধারা | SSC বিজ্ঞান",v:"9K2UgDxf4k4"}]},
+    {id:"sc2",n:"অধ্যায় ২: জীবনের জন্য পানি",tp:"বিজ্ঞান",vids:[{t:"জীবনের জন্য পানি | SSC বিজ্ঞান",v:"OiQEMrmFkAE"}]},
+    {id:"sc3",n:"অধ্যায় ৩: হৃদযন্ত্রের যত কথা",tp:"বিজ্ঞান",vids:[{t:"হৃদযন্ত্র | SSC বিজ্ঞান অধ্যায় ৩",v:"KT4w5Uh7mHs"}]},
+    {id:"sc4",n:"অধ্যায় ৪: নবজীবনের সূচনা",tp:"বিজ্ঞান",vids:[{t:"নবজীবনের সূচনা | SSC বিজ্ঞান",v:"LV4-pXMpbXU"}]},
+    {id:"sc5",n:"অধ্যায় ৫: দেখতে হলে আলো চাই",tp:"বিজ্ঞান",vids:[{t:"দেখতে হলে আলো চাই | SSC বিজ্ঞান",v:"eI4an8aSsgw"}]},
+    {id:"sc6",n:"অধ্যায় ৬: পলিমার",tp:"বিজ্ঞান",vids:[{t:"পলিমার অধ্যায় ৬ | SSC বিজ্ঞান",v:"B7lOANKyAb4"}]},
+    {id:"sc7",n:"অধ্যায় ৭: অম্ল, ক্ষারক ও লবণের ব্যবহার",tp:"বিজ্ঞান",vids:[{t:"অম্ল ক্ষারক লবণ | SSC বিজ্ঞান",v:"c5J4RlHiKoY"}]},
+    {id:"sc8",n:"অধ্যায় ৮: আমাদের সম্পদ",tp:"বিজ্ঞান",vids:[{t:"আমাদের সম্পদ | SSC বিজ্ঞান",v:"qBCH2uZuZdA"}]},
+    {id:"sc9",n:"অধ্যায় ৯: দুর্যোগের সাথে বসবাস",tp:"বিজ্ঞান",vids:[{t:"দুর্যোগের সাথে বসবাস | SSC",v:"tJTFEt5_bC4"}]},
+    {id:"sc10",n:"অধ্যায় ১০: এসো বলকে জানি",tp:"বিজ্ঞান",vids:[{t:"বল অধ্যায় ১০ | SSC বিজ্ঞান",v:"7ZB84ZCvJkA"}]},
+    {id:"sc11",n:"অধ্যায় ১১: প্রাত্যহিক জীবনে তড়িৎ",tp:"বিজ্ঞান",vids:[{t:"প্রাত্যহিক জীবনে তড়িৎ | SSC বিজ্ঞান",v:"HpTMVbMcFcQ"}]},
+  ],
+  agri:[
+    {id:"ag1",n:"অধ্যায় ১: কৃষি প্রযুক্তি",tp:"কৃষি শিক্ষা",vids:[{t:"কৃষি প্রযুক্তি | SSC কৃষি শিক্ষা",v:"9K2UgDxf4k4"}]},
+    {id:"ag2",n:"অধ্যায় ২: কৃষি উপকরণ",tp:"কৃষি শিক্ষা",vids:[{t:"কৃষি উপকরণ অধ্যায় ২ | SSC",v:"OiQEMrmFkAE"}]},
+    {id:"ag3",n:"অধ্যায় ৩: কৃষি ও জলবায়ু",tp:"কৃষি শিক্ষা",vids:[{t:"কৃষি ও জলবায়ু | SSC কৃষি শিক্ষা",v:"KT4w5Uh7mHs"}]},
+    {id:"ag4",n:"অধ্যায় ৪: কৃষিজ উৎপাদন",tp:"কৃষি শিক্ষা",vids:[{t:"কৃষিজ উৎপাদন অধ্যায় ৪ | SSC",v:"LV4-pXMpbXU"}]},
+    {id:"ag5",n:"অধ্যায় ৫: বনায়ন",tp:"কৃষি শিক্ষা",vids:[{t:"বনায়ন অধ্যায় ৫ | SSC কৃষি শিক্ষা",v:"eI4an8aSsgw"}]},
+    {id:"ag6",n:"অধ্যায় ৬: কৃষি সমবায়",tp:"কৃষি শিক্ষা",vids:[{t:"কৃষি সমবায় অধ্যায় ৬ | SSC",v:"B7lOANKyAb4"}]},
+    {id:"ag7",n:"অধ্যায় ৭: পারিবারিক খামার",tp:"কৃষি শিক্ষা",vids:[{t:"পারিবারিক খামার অধ্যায় ৭ | SSC",v:"c5J4RlHiKoY"}]},
+  ],
+  ict:[
+    {id:"ict1",n:"অধ্যায় ১: তথ্য ও যোগাযোগ প্রযুক্তি পরিচিতি",tp:"ICT",vids:[{t:"ICT অধ্যায় ১ পরিচিতি | SSC",v:"9K2UgDxf4k4"}]},
+    {id:"ict2",n:"অধ্যায় ২: কম্পিউটার",tp:"ICT",vids:[{t:"কম্পিউটার অধ্যায় ২ | SSC ICT",v:"OiQEMrmFkAE"}]},
+    {id:"ict3",n:"অধ্যায় ৩: ওয়ার্ড প্রসেসিং",tp:"ICT",vids:[{t:"ওয়ার্ড প্রসেসিং | SSC ICT অধ্যায় ৩",v:"KT4w5Uh7mHs"}]},
+    {id:"ict4",n:"অধ্যায় ৪: স্প্রেডশিট প্রোগ্রাম",tp:"ICT",vids:[{t:"স্প্রেডশিট | SSC ICT অধ্যায় ৪",v:"LV4-pXMpbXU"}]},
+    {id:"ict5",n:"অধ্যায় ৫: ইন্টারনেট",tp:"ICT",vids:[{t:"ইন্টারনেট অধ্যায় ৫ | SSC ICT",v:"eI4an8aSsgw"}]},
+  ],
+  homescience:[
+    {id:"hs1",n:"অধ্যায় ১: গৃহ ও পরিবার",tp:"গার্হস্থ্য বিজ্ঞান",vids:[{t:"গৃহ ও পরিবার | SSC গার্হস্থ্য বিজ্ঞান",v:"9K2UgDxf4k4"}]},
+    {id:"hs2",n:"অধ্যায় ২: শিশুর বিকাশ",tp:"গার্হস্থ্য বিজ্ঞান",vids:[{t:"শিশুর বিকাশ | SSC গার্হস্থ্য বিজ্ঞান",v:"OiQEMrmFkAE"}]},
+    {id:"hs3",n:"অধ্যায় ৩: পুষ্টি ও স্বাস্থ্য",tp:"গার্হস্থ্য বিজ্ঞান",vids:[{t:"পুষ্টি ও স্বাস্থ্য | SSC গার্হস্থ্য",v:"KT4w5Uh7mHs"}]},
+    {id:"hs4",n:"অধ্যায় ৪: বস্ত্র পরিচর্যা",tp:"গার্হস্থ্য বিজ্ঞান",vids:[{t:"বস্ত্র পরিচর্যা | SSC গার্হস্থ্য",v:"LV4-pXMpbXU"}]},
+    {id:"hs5",n:"অধ্যায় ৫: গৃহ ব্যবস্থাপনা",tp:"গার্হস্থ্য বিজ্ঞান",vids:[{t:"গৃহ ব্যবস্থাপনা | SSC গার্হস্থ্য বিজ্ঞান",v:"eI4an8aSsgw"}]},
+  ],
+  english1:[
+    {id:"en1",n:"Chapter 1: Seeing the World",tp:"English 1st Paper",vids:[{t:"SSC English 1st Paper Chapter 1",v:"9K2UgDxf4k4"}]},
+    {id:"en2",n:"Chapter 2: Success and Failure",tp:"English 1st Paper",vids:[{t:"SSC English Chapter 2 Success Failure",v:"OiQEMrmFkAE"}]},
+    {id:"en3",n:"Chapter 3: People Who Help Us",tp:"English 1st Paper",vids:[{t:"SSC English Chapter 3 People Who Help",v:"KT4w5Uh7mHs"}]},
+    {id:"en4",n:"Chapter 4: Nature and Environment",tp:"English 1st Paper",vids:[{t:"SSC English Chapter 4 Nature Environment",v:"LV4-pXMpbXU"}]},
+    {id:"en5",n:"Chapter 5: Stories and History",tp:"English 1st Paper",vids:[{t:"SSC English Chapter 5 Stories History",v:"eI4an8aSsgw"}]},
+  ],
+  english2:[
+    {id:"e2g1",n:"Grammar: Parts of Speech",tp:"English 2nd Paper",vids:[{t:"Parts of Speech SSC English 2nd Paper",v:"9K2UgDxf4k4"}]},
+    {id:"e2g2",n:"Grammar: Tense",tp:"English 2nd Paper",vids:[{t:"Tense SSC English 2nd Paper",v:"OiQEMrmFkAE"}]},
+    {id:"e2g3",n:"Grammar: Transformation of Sentences",tp:"English 2nd Paper",vids:[{t:"Transformation SSC English",v:"KT4w5Uh7mHs"}]},
+    {id:"e2c1",n:"Composition: Paragraph Writing",tp:"English 2nd Paper",vids:[{t:"Paragraph Writing SSC English 2nd Paper",v:"LV4-pXMpbXU"}]},
+    {id:"e2c2",n:"Composition: Letter Writing",tp:"English 2nd Paper",vids:[{t:"Letter Writing SSC English 2nd Paper",v:"eI4an8aSsgw"}]},
+  ],
+};
+CHAPTERS.bangla2 = CHAPTERS.bangla1;
+
+const QDB = {
+  bahipir:[
+    {q:"'বহিপীর' নাটকের নাট্যকার কে?",o:["সেলিম আল দীন","সৈয়দ ওয়ালীউল্লাহ","আবদুল্লাহ আল-মামুন","মামুনুর রশীদ"],a:1},
+    {q:"বহিপীর নাটকে তাহেরার বয়স কত ছিল?",o:["১৫ বছর","১৬ বছর","১৭ বছর","১৮ বছর"],a:1},
+    {q:"হাতেম আলির বাল্যবন্ধু কে?",o:["বহিপীর","হকিকুল্লাহ","হাশেম","আনোয়ার"],a:1},
+    {q:"তাহেরা কেন পালিয়ে গিয়েছিল?",o:["বহিপীরকে ভয়","বাল্যবিবাহের বিরুদ্ধে","নতুন জায়গায় যেতে","বাবার সাথে রাগ"],a:1},
+    {q:"'বহিপীর' নাটকের শেষ সংলাপটি কার?",o:["তাহেরার","হাতেম আলির","বহিপীরের","হকিকুল্লাহর"],a:0},
+    {q:"কোন চরিত্রটি কুসংস্কারাচ্ছন্ন ও ধর্মভীরু?",o:["বহিপীর","তাহেরা","হকিকুল্লাহ","খোদেজা"],a:2},
+    {q:"'বহিপীর' নাটক কত সালে প্রথম মঞ্চস্থ হয়?",o:["১৯৫২","১৯৫৫","১৯৬৫","১৯৭০"],a:1},
+    {q:"হাতেম আলি তাহেরাকে পীরের হাতে দিলেন না কেন?",o:["পীরকে অপছন্দ","মানবিকতা থেকে","ভয়ে","তাহেরার অনুরোধে"],a:1},
+    {q:"বহিপীরের যুক্তিতে সামান্য স্নেহের অভাবে কী ঘটে?",o:["মানুষ পথভ্রষ্ট হয়","সংসার ভেঙে যায়","সন্তান অবাধ্য হয়","সমাজ অশান্ত হয়"],a:1},
+    {q:"'বহিপীর' নাটকের মূল বিষয় কোনটি?",o:["প্রেম","বাল্যবিবাহ বিরোধ","রাজনীতি","যুদ্ধ"],a:1},
+    {q:"হাশেম কে?",o:["হাতেম আলির ছেলে","বহিপীরের মুরিদ","হকিকুল্লাহর ভাই","তাহেরার ভাই"],a:0},
+    {q:"'বহিপীর' নাটকের ঘটনাকাল কতদিনের?",o:["একদিনের","দুদিনের","তিনদিনের","একসপ্তাহের"],a:0},
+    {q:"তাহেরা শেষে কোথায় আশ্রয় নিল?",o:["হাতেম আলির বাড়িতে","মসজিদে","গ্রামে","নৌকায়"],a:0},
+    {q:"'বহিপীর' নাটকের মোট কয়টি চরিত্র?",o:["৩টি","৪টি","৫টি","৬টি"],a:2},
+    {q:"'বহিপীর' নাটক কোন ধরনের?",o:["ঐতিহাসিক","সামাজিক","প্রহসন","অ্যাবসার্ড"],a:1},
+  ],
+  subha:[
+    {q:"সুভার গ্রামের নাম কী?",o:["চণ্ডীপুর","চাঁদপুর","নিশ্চিন্দিপুর","ছয়ানি"],a:0},
+    {q:"সুভার বাবার নাম কী?",o:["বাণীকণ্ঠ","প্রতাপ","হরিদাস","রামকানাই"],a:0},
+    {q:"সুভার দুই বান্ধবী গরুর নাম কী?",o:["কালো ও সাদা","সর্বশী ও পাঙুলি","রাধা ও শ্যামা","দুর্গা ও কালী"],a:1},
+    {q:"সুভার মা কেন বিরক্ত ছিলেন?",o:["পড়াশোনা করত না","সুভা বোবা ছিল","অসুস্থ ছিল","কাজ করত না"],a:1},
+    {q:"প্রতাপের প্রধান শখ কী ছিল?",o:["লেখাপড়া","ছিপ ফেলে মাছ ধরা","গান গাওয়া","ঘুড়ি ওড়ানো"],a:1},
+    {q:"সুভা কথা বলতে পারে না কারণ—",o:["সে বধির","সে জন্মগতভাবে বাকশক্তিহীন","লাজুক","মনে করে ঠিক না"],a:1},
+    {q:"'সুভা' গল্পের লেখক কে?",o:["বঙ্কিমচন্দ্র","রবীন্দ্রনাথ ঠাকুর","শরৎচন্দ্র","মানিক বন্দ্যোপাধ্যায়"],a:1},
+    {q:"সুভার বাবা কেমন মানুষ ছিলেন?",o:["কঠোর","সহানুভূতিশীল","উদাসীন","কৃপণ"],a:1},
+    {q:"প্রকৃতি সুভার কিসের অভাব পূরণ করে?",o:["ভালোবাসার","বন্ধুত্বের","ভাষার","পরিচয়ের"],a:2},
+    {q:"সুভা দিনে কয়বার গোয়ালঘরে যেত?",o:["একবার","দুইবার","তিনবার","চারবার"],a:1},
+    {q:"'সুভা' গল্পটি কোন গ্রন্থ থেকে?",o:["গল্পগুচ্ছ","সঞ্চয়িতা","গীতাঞ্জলি","ছোটগল্প"],a:0},
+    {q:"সুভার চোখের বর্ণনায় কী আছে?",o:["কালো ও উজ্জ্বল","দীপ্তিমান ও বাক্যপূর্ণ","ছোট ও মিষ্টি","বড় ও সুন্দর"],a:1},
+    {q:"সবশেষে সুভা আত্মসমর্পণ করেছে কার কাছে?",o:["বিধাতার কাছে","পিতার কাছে","স্বামীর কাছে","প্রতাপের কাছে"],a:0},
+    {q:"সুভার মা সুভাকে কীভাবে দেখতেন?",o:["আদরের চোখে","ঘৃণার চোখে","সহানুভূতির চোখে","নিন্দার চোখে"],a:1},
+    {q:"প্রতাপ কোথায় বসে মাছ ধরত?",o:["পুকুরে","নদীতে","খালে","সমুদ্রে"],a:1},
+  ],
+  shikkha:[
+    {q:"'শিক্ষা ও মনুষ্যত্ব' প্রবন্ধের লেখক কে?",o:["রবীন্দ্রনাথ","মোতাহের হোসেন চৌধুরী","প্রমথ চৌধুরী","বঙ্কিমচন্দ্র"],a:1},
+    {q:"'লেফাফাদুরস্তি' বলতে লেখক কী বুঝিয়েছেন?",o:["প্রকৃত শিক্ষা","বাহ্যিক ভদ্রতা","মনের শিক্ষা","সত্যিকার জ্ঞান"],a:1},
+    {q:"কোনটি মূল্যবোধ সৃষ্টির উপায়?",o:["ধন-সম্পদ","প্রকৃত শিক্ষা","রাজনৈতিক ক্ষমতা","সামাজিক মর্যাদা"],a:1},
+    {q:"শিক্ষার আসল কাজ কী?",o:["চাকরি পাওয়া","মূল্যবোধ সৃষ্টি করা","ডিগ্রি অর্জন","বিদেশ যাওয়া"],a:1},
+    {q:"মানবজীবনের লক্ষ্য কী?",o:["অর্থ উপার্জন","মনুষ্যত্ব অর্জন","প্রতিষ্ঠা লাভ","সুখী হওয়া"],a:1},
+    {q:"'সূর্যাস্ত আইন' প্রণীত হয় কত সালে?",o:["১৭৯৩","১৮০০","১৭৫৭","১৮৫৭"],a:0},
+    {q:"শিক্ষার লক্ষ্য হিসেবে কী বলা হয়েছে?",o:["পরীক্ষায় পাস","মুক্তবুদ্ধির চর্চা","চাকরি পাওয়া","সুনাম অর্জন"],a:1},
+    {q:"'শিক্ষা ও মনুষ্যত্ব' প্রবন্ধে বাহ্যিক ভদ্রতাকে কী বলা হয়?",o:["শিক্ষার প্রমাণ","লেফাফাদুরস্তি","আসল শিক্ষা","মনুষ্যত্বের লক্ষণ"],a:1},
+    {q:"প্রবন্ধের মূল বক্তব্য কী?",o:["ডিগ্রি অর্জন","সত্যিকার মানুষ হওয়া","চাকরি পাওয়া","বিদেশ যাওয়া"],a:1},
+    {q:"মনের দাবি রক্ষা না করলে কী বাঁচে না?",o:["শরীর","আত্মা","মন","সমাজ"],a:1},
+  ],
+  ac1:[
+    {q:"হিসাববিজ্ঞানের মূল লক্ষ্য কোনটি?",o:["মুনাফা বৃদ্ধি","আর্থিক তথ্য প্রদান","কর ফাঁকি","ঋণ গ্রহণ"],a:1},
+    {q:"হিসাবচক্রের প্রথম ধাপ কোনটি?",o:["জাবেদা","লেনদেন শনাক্তকরণ","খতিয়ান","রেওয়ামিল"],a:1},
+    {q:"হিসাববিজ্ঞান একটি—",o:["কলা","বিজ্ঞান","কলা ও বিজ্ঞান উভয়","সামাজিক বিজ্ঞান"],a:2},
+    {q:"হিসাববিজ্ঞানের জনক কাকে বলা হয়?",o:["আডাম স্মিথ","লুকা প্যাচিওলি","কার্ল মার্কস","রিকার্ডো"],a:1},
+    {q:"ব্যবসায়িক লেনদেনের প্রমাণ কোনটি?",o:["কথা","ভাউচার","অনুমান","প্রতিশ্রুতি"],a:1},
+    {q:"হিসাববিজ্ঞানের প্রাথমিক বই কোনটি?",o:["খতিয়ান","জাবেদা","রেওয়ামিল","আর্থিক বিবরণী"],a:1},
+    {q:"আর্থিক তথ্যের প্রাথমিক ব্যবহারকারী কে?",o:["সরকার","মালিক বা বিনিয়োগকারী","কর্মচারী","সাধারণ জনগণ"],a:1},
+    {q:"হিসাববিজ্ঞানকে কী বলা হয়?",o:["ব্যবসার ভাষা","অর্থের বিজ্ঞান","গণিতের শাখা","বাণিজ্যের শিল্প"],a:0},
+    {q:"দ্বৈত সত্তার ধারণা অনুযায়ী সম্পদ = ?",o:["দায় + মালিকানা স্বত্ব","আয় - ব্যয়","মূলধন + ঋণ","নগদ + ব্যাংক"],a:0},
+    {q:"চলতি সম্পদের উদাহরণ কোনটি?",o:["যন্ত্রপাতি","জমি","নগদ অর্থ","ভবন"],a:2},
+  ],
+  m9:[
+    {q:"sin 30° = ?",o:["1/2","√3/2","1/√2","1"],a:0},
+    {q:"cos 60° = ?",o:["√3/2","1/2","1/√2","0"],a:1},
+    {q:"tan 45° = ?",o:["0","1","√3","1/√2"],a:1},
+    {q:"sin²θ + cos²θ = ?",o:["0","2","1","√2"],a:2},
+    {q:"sin 90° = ?",o:["0","1","√3/2","1/2"],a:1},
+    {q:"cos 0° = ?",o:["0","1","√3/2","1/2"],a:1},
+    {q:"tan 30° = ?",o:["1/√3","√3","1","√2"],a:0},
+    {q:"1+tan²θ = ?",o:["sec²θ","cosec²θ","cot²θ","cos²θ"],a:0},
+    {q:"sin(90°-θ) = ?",o:["sinθ","cosθ","tanθ","cotθ"],a:1},
+    {q:"tan 0° = ?",o:["0","1","অসংজ্ঞাত","√3"],a:0},
+    {q:"sin 45° = ?",o:["1/2","√3/2","1/√2","√2"],a:2},
+    {q:"cosec 30° = ?",o:["2","√2","2/√3","1"],a:0},
+    {q:"sec 60° = ?",o:["1","2","√2","2/√3"],a:1},
+    {q:"cot 45° = ?",o:["0","1","√3","1/√3"],a:1},
+    {q:"cos(90°-θ) = ?",o:["cosθ","sinθ","tanθ","-cosθ"],a:1},
+  ],
+  m2:[
+    {q:"যদি A={1,2,3} এবং B={2,3,4} হয়, তাহলে A∩B=?",o:["{1,2,3,4}","{2,3}","{1,4}","{}"],a:1},
+    {q:"ফাঁকা সেটকে কোন প্রতীক দিয়ে প্রকাশ করা হয়?",o:["∅","Ω","∑","∏"],a:0},
+    {q:"f(x)=x²+1 এ f(2)=?",o:["3","4","5","6"],a:2},
+    {q:"A∪B কোনটিকে বলে?",o:["সংযোগ সেট","ছেদ সেট","পার্থক্য সেট","পূরক সেট"],a:0},
+    {q:"n(A∪B)=n(A)+n(B)-n(A∩B) কোন সূত্র?",o:["যোগফল সূত্র","অন্তর্ভুক্তি-বর্জন সূত্র","পূরক সূত্র","ছেদ সূত্র"],a:1},
+    {q:"সার্বজনীন সেটের পরিপূরক কোনটি?",o:["ফাঁকা সেট","সার্বজনীন সেট","A","B"],a:0},
+    {q:"A-B বলতে কী বোঝায়?",o:["A তে আছে কিন্তু B তে নেই","B তে আছে A তে নেই","দুটোতেই আছে","দুটোতেই নেই"],a:0},
+    {q:"|A|=3, |B|=4, |A∩B|=2 হলে |A∪B|=?",o:["5","6","7","8"],a:0},
+    {q:"সেটের ভেনচিত্রের জনক কে?",o:["জন ভেন","ইউলার","কান্টর","গাউস"],a:0},
+    {q:"f(x)=2x+3 এ f(-1)=?",o:["1","2","-1","0"],a:0},
+  ],
+};
+function getQ(id){return QDB[id]||QDB['bahipir'];}
+
+const BOARDS=["Dhaka Board","Rajshahi Board","Comilla Board","Jessore Board","Chittagong Board","Barisal Board","Sylhet Board","Dinajpur Board","Mymensingh Board"];
+const YEARS=["2025","2024","2023","2022","2021"];
+const BC=["#1a56db","#0e9f6e","#7c3aed","#d97706","#e02424","#0694a2","#1a56db","#0e9f6e","#7c3aed"];
+
+// ===== STATE — uses localStorage for persistence =====
+function loadState(){
+  try{
+    const raw=localStorage.getItem('ssa_state');
+    if(raw){const s=JSON.parse(raw);return s;}
+  }catch(e){}
+  return null;
+}
+function saveState(){
+  try{
+    localStorage.setItem('ssa_state',JSON.stringify({
+      user:ST.user,tk:ST.tk,prem:ST.prem,disc:ST.disc,
+      estr:ST.estr,sound:ST.sound,vib:ST.vib,
+      ename:ST.ename,emob:ST.emob,
+    }));
+  }catch(e){}
+}
+
+const ST = {
+  user:null,tk:"blue",tab:"home",subj:null,board:null,yr:"2025",
+  prem:false,disc:0,coup:"",cst:null,
+  sound:true,vib:true,ename:"",emob:"",estr:"Commerce",
+  msgs:[{f:"s",m:"স্বাগতম! সাহায্য করতে পারি?",t:"10:00 AM"}],
+  mans:{},pstack:[],qzI:0,qzSc:0,qzQs:[],selPlan:1,
+};
+// Restore saved state
+const saved = loadState();
+if(saved && saved.user){
+  Object.assign(ST, saved);
+}
+
+const T=()=>THEMES[ST.tk];
+const G=id=>document.getElementById(id);
+
+// ===== NOTIFY =====
+function notif(m){
+  const e=G('notif');
+  e.textContent=m;e.style.display='block';
+  setTimeout(()=>e.style.display='none',3000);
+}
+
+// ===== APPLY THEME =====
+function applyTh(){
+  const t=T();
+  G('app-hdr').style.background=`linear-gradient(135deg,${t.p},${t.d})`;
+  G('l-ico').style.background=`linear-gradient(135deg,${t.p},#0e9f6e)`;
+  G('l-btn').style.background=`linear-gradient(135deg,${t.p},#0e9f6e)`;
+  updateNav();
+}
+function updateNav(){
+  const t=T();
+  ['home','exams','sub','more'].forEach(id=>{
+    G('ni-'+id).style.background=id===ST.tab?t.p:'transparent';
+    G('nl-'+id).style.color=id===ST.tab?t.p:'#9ca3af';
+  });
+}
+
+// ===== LOGIN =====
+G('l-btn').onclick=function(){
+  const nm=G('l-name').value.trim(),mob=G('l-mob').value.trim();
+  if(!nm){G('l-err').textContent='⚠️ নাম দিন';G('l-err').style.display='block';return;}
+  if(!/^01[0-9]{9}$/.test(mob)){G('l-err').textContent='⚠️ সঠিক মোবাইল নম্বর দিন (11 সংখ্যা)';G('l-err').style.display='block';return;}
+  ST.user={name:nm,mob};ST.ename=nm;ST.emob=mob;
+  G('l-err').style.display='none';
+  saveState();
+  startApp();
+};
+
+function startApp(){
+  G('scr-login').classList.add('hidden');
+  G('scr-app').classList.remove('hidden');
+  G('u-av').textContent=ST.user.name[0].toUpperCase();
+  G('u-nm').textContent=ST.user.name;
+  G('u-st').textContent=(ST.estr||'Commerce')+' • SSC 2028';
+  applyTh();
+  navTo('home');
+}
+
+// ===== BACK =====
+function setHdr(title){
+  const t=T();
+  G('app-hdr').style.background=`linear-gradient(135deg,${t.p},${t.d})`;
+  if(title){
+    G('hdr-home').classList.add('hidden');
+    G('hdr-back').classList.remove('hidden');
+    G('hdr-title').textContent=title;
+  } else {
+    G('hdr-home').classList.remove('hidden');
+    G('hdr-back').classList.add('hidden');
+  }
+}
+function goBack(){
+  ST.pstack.pop();
+  if(ST.pstack.length>0)ST.pstack[ST.pstack.length-1]();
+  else{ST.pstack=[];buildHome();setHdr(null);}
+}
+
+// ===== NAV =====
+function navTo(tab){
+  ST.tab=tab;ST.pstack=[];
+  setHdr(null);
+  const pages={home:buildHome,exams:buildExams,sub:buildSub,more:buildMore};
+  pages[tab]&&pages[tab]();
+  updateNav();
+}
+
+// ===== RENDER =====
+function render(html){
+  G('app-body').innerHTML=html;
+  G('app-body').scrollTop=0;
+}
+
+// ===== HOME =====
+function buildHome(){
+  render(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px">
+    ${SUBS_LIST.map(s=>`<button onclick="openSubj('${s.id}')" style="background:${s.c};border-radius:16px;padding:18px 14px;border:none;color:#fff;text-align:left;position:relative;overflow:hidden;min-height:88px;width:100%">
+      <div style="position:absolute;right:-10px;bottom:-10px;font-size:50px;opacity:.15">${s.e}</div>
+      <div style="font-weight:700;font-size:15px;line-height:1.3">${s.n}</div>
+      ${s.t?`<div style="margin-top:4px;background:rgba(255,255,255,.22);display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:600">${s.t}</div>`:''}
+    </button>`).join('')}
+  </div>`);
+}
+
+// ===== SUBJECT =====
+function openSubj(id){
+  ST.subj=SUBS_LIST.find(s=>s.id===id);
+  const chs=CHAPTERS[id]||CHAPTERS.bangla1;
+  const t=T();
+  setHdr(`${ST.subj.n}${ST.subj.t?' '+ST.subj.t:''}`);
+  ST.pstack=[()=>openSubj(id)];
+  render(`<div style="padding:16px">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px">
+      ${[
+        {l:"বোর্ড প্রশ্ন",i:"📋",c:t.p,fn:`openBdList()`},
+        {l:"স্কুল প্রশ্ন",i:"🏫",c:"#0e9f6e",fn:`notif('শীঘ্রই আসছে!')`},
+        {l:"কুইক টেস্ট",i:"⚡",c:"#e02424",fn:`quickQuiz('${id}')`},
+        {l:"ফেভারিট",i:"❤️",c:"#d97706",fn:`notif('শীঘ্রই আসছে!')`},
+        {l:"ভুল প্রশ্ন",i:"🔄",c:"#0694a2",fn:`notif('শীঘ্রই আসছে!')`},
+        {l:"মেসেজ",i:"💬",c:"#7c3aed",fn:`openMsg()`},
+      ].map(b=>`<button onclick="${b.fn}" style="background:${b.c};border-radius:14px;padding:13px 8px;border:none;color:#fff;text-align:center;width:100%">
+        <div style="font-size:22px">${b.i}</div><div style="font-size:11px;font-weight:600;margin-top:4px">${b.l}</div>
+      </button>`).join('')}
+    </div>
+    <div style="font-weight:700;font-size:16px;margin-bottom:4px">অধ্যায়ভিত্তিক প্রিপারেশন</div>
+    <div style="width:40px;height:3px;background:${t.p};border-radius:2px;margin-bottom:14px"></div>
+    ${chs.map(ch=>`
+      <button onclick="openChap('${id}','${ch.id}')" class="chi">
+        <div style="width:44px;height:44px;border-radius:12px;background:${t.l};display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">📚</div>
+        <div style="flex:1;text-align:left">
+          <div style="font-size:11px;color:${t.p};font-weight:600">${ch.tp}</div>
+          <div style="font-weight:700;font-size:14px;line-height:1.3">${ch.n}</div>
+          ${ch.au?`<div style="font-size:11px;color:#6b7280">${ch.au}</div>`:''}
+        </div>
+        <div style="color:${t.p};font-size:18px;flex-shrink:0">›</div>
+      </button>`).join('')}
+    <div style="font-weight:700;font-size:16px;margin-bottom:4px;margin-top:8px">বোর্ডভিত্তিক প্রশ্নব্যাংক</div>
+    <div style="width:40px;height:3px;background:${t.p};border-radius:2px;margin-bottom:14px"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${BOARDS.map((b,i)=>`<button onclick="openBoard('${b}')" style="background:#fff;border-radius:14px;padding:14px 12px;border:none;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.06);position:relative;overflow:hidden;width:100%">
+        <div style="height:3px;background:${BC[i]};margin-bottom:10px;border-radius:2px"></div>
+        <div style="font-weight:700;font-size:14px">${b}</div>
+        <div style="position:absolute;bottom:8px;right:8px;width:26px;height:26px;border-radius:8px;background:${BC[i]}20;display:flex;align-items:center;justify-content:center;color:${BC[i]};font-size:14px">›</div>
+      </button>`).join('')}
+    </div>
+  </div>`);
+}
+
+// ===== CHAPTER =====
+function openChap(subjId,chapId){
+  const chs=CHAPTERS[subjId]||CHAPTERS.bangla1;
+  const ch=chs.find(c=>c.id===chapId)||chs[0];
+  const t=T();
+  ST.pstack.push(()=>openChap(subjId,chapId));
+  setHdr(ch.n);
+  const qs=getQ(chapId);
+  render(`<div style="padding:16px">
+    <div class="card" style="border-left:4px solid ${t.p};margin-bottom:16px">
+      <div style="font-weight:800;font-size:16px;color:#111827;line-height:1.4">${ch.n}</div>
+      ${ch.au?`<div style="font-size:13px;color:#6b7280;margin-top:4px">লেখক: ${ch.au}</div>`:''}
+      <div style="font-size:12px;color:${t.p};font-weight:600;margin-top:6px;background:${t.l};display:inline-block;padding:2px 10px;border-radius:20px">${ch.tp}</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px">
+      <button onclick="chapQuiz('${subjId}','${chapId}')" style="background:linear-gradient(135deg,${t.p},${t.d});color:#fff;border:none;border-radius:14px;padding:14px;text-align:center">
+        <div style="font-size:24px">⚡</div>
+        <div style="font-size:13px;font-weight:700;margin-top:4px">MCQ কুইক টেস্ট</div>
+        <div style="font-size:11px;opacity:.8;margin-top:2px">${qs.length}টি প্রশ্ন</div>
+      </button>
+      <button onclick="notif('CQ শীঘ্রই আসছে!')" style="background:linear-gradient(135deg,#0e9f6e,#057a55);color:#fff;border:none;border-radius:14px;padding:14px;text-align:center">
+        <div style="font-size:24px">✏️</div>
+        <div style="font-size:13px;font-weight:700;margin-top:4px">CQ সৃজনশীল</div>
+        <div style="font-size:11px;opacity:.8;margin-top:2px">শীঘ্রই আসছে</div>
+      </button>
+    </div>
+    <div style="font-weight:700;font-size:15px;margin-bottom:4px">📺 ভিডিও লেকচার</div>
+    <div style="width:40px;height:3px;background:#e02424;border-radius:2px;margin-bottom:12px"></div>
+    ${ch.vids.map(v=>`
+      <a href="https://youtu.be/${v.v}" target="_blank" rel="noopener noreferrer" class="vcard">
+        <div class="vthumb">
+          <img src="https://img.youtube.com/vi/${v.v}/mqdefault.jpg" onerror="this.style.display='none'" loading="lazy">
+          <div class="vplay"><span>▶</span></div>
+        </div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13px;line-height:1.4;color:#111827">${v.t}</div>
+          <div style="display:flex;align-items:center;gap:4px;margin-top:5px">
+            <span style="background:#e02424;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px">▶ YouTube</span>
+            <span style="font-size:11px;color:#6b7280">ট্যাপ করুন দেখতে</span>
+          </div>
+        </div>
+      </a>`).join('')}
+    ${qs.length>0?`
+    <div style="font-weight:700;font-size:15px;margin-bottom:4px;margin-top:16px">📋 MCQ প্রশ্নসমূহ</div>
+    <div style="width:40px;height:3px;background:${t.p};border-radius:2px;margin-bottom:12px"></div>
+    <div class="card">
+      <div style="font-size:13px;color:#6b7280;margin-bottom:10px">মোট ${qs.length}টি MCQ প্রশ্ন</div>
+      ${qs.slice(0,5).map((q,i)=>`<div style="padding:7px 0;border-bottom:1px solid #f3f4f6;font-size:13px;color:#374151">${i+1}. ${q.q}</div>`).join('')}
+      <button onclick="chapQuiz('${subjId}','${chapId}')" style="width:100%;background:${t.l};color:${t.p};border:none;border-radius:10px;padding:10px;font-weight:700;margin-top:10px;font-size:13px">সব ${qs.length}টি প্রশ্নের টেস্ট শুরু করুন →</button>
+    </div>`:''}
+  </div>`);
+}
+
+// ===== QUIZ =====
+function chapQuiz(subjId,chapId){
+  ST.qzQs=getQ(chapId);ST.qzI=0;ST.qzSc=0;
+  ST.pstack.push(()=>chapQuiz(subjId,chapId));
+  setHdr('MCQ কুইক টেস্ট');
+  renderQuiz();
+}
+function quickQuiz(subjId){
+  const chs=CHAPTERS[subjId]||CHAPTERS.bangla1;
+  chapQuiz(subjId,chs[0].id);
+}
+function renderQuiz(){
+  const qs=ST.qzQs,idx=ST.qzI,sc=ST.qzSc,t=T();
+  if(!qs||!qs.length){
+    render(`<div style="padding:30px;text-align:center"><div style="font-size:48px;margin-bottom:12px">📭</div><div style="font-weight:700">প্রশ্ন পাওয়া যায়নি</div></div>`);return;
+  }
+  if(idx>=qs.length){
+    render(`<div style="padding:30px 20px;text-align:center">
+      <div style="font-size:60px;margin-bottom:14px">🏆</div>
+      <div style="font-weight:800;font-size:22px">টেস্ট সম্পন্ন!</div>
+      <div style="color:#6b7280;font-size:16px;margin:10px 0">স্কোর: ${sc}/${qs.length}</div>
+      <div style="width:110px;height:110px;border-radius:50%;background:conic-gradient(${t.p} ${sc/qs.length*360}deg,#e5e7eb 0);margin:16px auto 20px;display:flex;align-items:center;justify-content:center">
+        <div style="width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:${t.p}">${Math.round(sc/qs.length*100)}%</div>
+      </div>
+      <div style="margin-bottom:16px;font-size:15px;color:${sc/qs.length>=0.7?'#065f46':'#991b1b'};font-weight:600">${sc/qs.length>=0.7?'চমৎকার! খুব ভালো করেছ! 👏':'আরও অনুশীলন করো, পারবে! 💪'}</div>
+      <div style="display:flex;gap:10px;justify-content:center">
+        <button onclick="ST.qzI=0;ST.qzSc=0;renderQuiz()" style="background:${t.p};color:#fff;border:none;border-radius:12px;padding:12px 20px;font-weight:700">আবার চেষ্টা</button>
+        <button onclick="goBack()" style="background:#f3f4f6;color:#374151;border:none;border-radius:12px;padding:12px 20px;font-weight:700">ফিরে যান</button>
+      </div>
+    </div>`);return;
+  }
+  const q=qs[idx];
+  render(`<div style="padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-weight:700;font-size:15px">প্রশ্ন ${idx+1}/${qs.length}</span>
+      <span style="background:${t.l};padding:4px 14px;border-radius:16px;font-size:13px;color:${t.p};font-weight:600">স্কোর: ${sc}</span>
+    </div>
+    <div style="height:6px;background:#e5e7eb;border-radius:6px;margin-bottom:16px;overflow:hidden">
+      <div style="height:100%;width:${idx/qs.length*100}%;background:${t.p};transition:width .4s"></div>
+    </div>
+    <div class="card" style="margin-bottom:14px"><p style="font-weight:700;font-size:15px;line-height:1.7;color:#111827">${q.q}</p></div>
+    ${q.o.map((opt,oi)=>`<button id="qo${oi}" onclick="ansQ(${oi},${q.a})" class="mopt"><span id="ql${oi}" class="olbl" style="background:${t.l};color:${t.p}">${String.fromCharCode(65+oi)}</span>${opt}</button>`).join('')}
+  </div>`);
+}
+function ansQ(oi,correct){
+  [0,1,2,3].forEach(i=>{
+    const b=G('qo'+i),l=G('ql'+i);if(!b)return;
+    b.onclick=null;
+    if(i===correct){b.style.background='#d1fae5';b.style.border='1.5px solid #0e9f6e';b.style.color='#065f46';l.style.background='#0e9f6e';l.style.color='#fff';}
+    else if(i===oi){b.style.background='#fee2e2';b.style.border='1.5px solid #e02424';b.style.color='#991b1b';l.style.background='#e02424';l.style.color='#fff';}
+  });
+  if(oi===correct)ST.qzSc++;
+  ST.qzI++;
+  setTimeout(renderQuiz,900);
+}
+
+// ===== BOARD =====
+function openBdList(){openBoard(BOARDS[0]);}
+function openBoard(board){
+  ST.board=board;
+  ST.pstack.push(()=>openBoard(board));
+  const t=T();
+  setHdr(`${ST.subj?.n||''} › ${board}`);
+  let yrBtns=YEARS.map(y=>`<button class="chip" onclick="ST.yr='${y}';document.querySelectorAll('.byr').forEach(b=>{b.style.background='#fff';b.style.color='${t.p}';b.style.borderColor='#e5e7eb'});this.style.background='${t.p}';this.style.color='#fff';this.style.borderColor='${t.p}'" style="background:${y==='2025'?t.p:'#fff'};color:${y==='2025'?'#fff':t.p};border-color:${y==='2025'?t.p:'#e5e7eb'}">${y}</button>`).join('');
+  render(`<div style="padding:16px">
+    <div class="chiprow" style="margin-bottom:16px">${yrBtns}</div>
+    ${YEARS.slice(0,4).map(y=>`<button onclick="ST.yr='${y}';G('qmod').classList.remove('hidden')" style="width:100%;background:#fff;border:1.5px solid ${t.p}30;border-radius:14px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.05)">
+      <div style="display:flex;align-items:center;gap:10px">
+        <div style="width:36px;height:36px;background:${t.l};border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px">📋</div>
+        <div style="font-weight:700;font-size:14px">${y} সালের প্রশ্নপত্র</div>
+      </div>
+      <span style="color:${t.p};font-size:18px">›</span>
+    </button>`).join('')}
+  </div>`);
+}
+
+// ===== Q MODAL =====
+function openQPage(type){
+  G('qmod').classList.add('hidden');
+  const t=T();
+  const qs=getQ(ST.subj?.id||'bahipir');
+  ST.pstack.push(()=>openQPage(type));
+  setHdr(`${ST.subj?.n||''} › ${ST.board} › ${ST.yr} › ${type==='mcq'?'MCQ':'CQ'}`);
+  ST.mans={};
+  if(type==='mcq'){
+    render(`<div style="padding:16px">
+      ${qs.map((q,qi)=>`
+        <div class="card fade" id="qc${qi}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+            <p style="font-weight:700;font-size:14px;line-height:1.6;flex:1;color:#111827">${qi+1}. ${q.q}</p>
+            <button onclick="this.textContent=this.textContent=='🤍'?'❤️':'🤍'" style="background:none;border:none;font-size:18px;margin-left:8px;flex-shrink:0">🤍</button>
+          </div>
+          ${q.o.map((opt,oi)=>`<button id="o${qi}-${oi}" onclick="ansM(${qi},${oi},${q.a})" class="mopt"><span id="ol${qi}-${oi}" class="olbl" style="background:${t.l};color:${t.p}">${String.fromCharCode(65+oi)}</span>${opt}</button>`).join('')}
+          ${!ST.prem&&qi>4?`<div style="background:#fef3c7;border-radius:10px;padding:8px 12px;font-size:12px;color:#92400e;font-weight:600">🔒 উত্তর দেখতে প্রিমিয়াম প্রয়োজন।</div>`:''}
+        </div>`).join('')}
+      ${!ST.prem?`<div style="background:#d97706;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:10px;margin-bottom:20px">
+        <span style="font-size:20px">🔒</span>
+        <div style="flex:1;color:#fff;font-weight:700;font-size:13px">উত্তর দেখতে প্রিমিয়াম প্রয়োজন।</div>
+        <button onclick="navTo('sub')" style="background:#fff;color:#d97706;border:none;border-radius:10px;padding:7px 12px;font-weight:800;font-size:12px;white-space:nowrap">আনলক করো</button>
+      </div>`:''}
+    </div>`);
+  } else {
+    render(`<div style="padding:16px"><div class="card">
+      <div style="background:${t.p};border-radius:10px;padding:12px;color:#fff;margin-bottom:12px;font-weight:600;font-size:14px">সৃজনশীল প্রশ্ন — ${ST.board} | ${ST.yr}</div>
+      <p style="font-size:14px;line-height:1.8;margin-bottom:12px">মঞ্জু ও সঞ্জু দুই বন্ধু। দুজনই স্নাতক পাশ করে আত্মকর্মসংস্থানের জন্য ফল বাগান করে। মঞ্জু বেশি লাভের আশায় রাসায়নিক মেশায়। অপরদিকে সঞ্জু সৎ থাকে।</p>
+      <div style="background:${t.l};color:${t.p};display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px">শিক্ষা ও মনুষ্যত্ব</div>
+      ${['কোনটি মূল্যবোধ সৃষ্টির উপায় হিসেবে কাজ করে?','লেফাফাদুরস্তি আর শিক্ষা এক কথা নয় — ব্যাখ্যা কর।','উদ্দীপকের মঞ্জুর কর্মকাণ্ডে শিক্ষা ও মনুষ্যত্ব প্রবন্ধের কোন দিক প্রকাশ পেয়েছে?','উদ্দীপকের সঞ্জু কোন গুণের অধিকারী তা মূল্যায়ন কর।'].map((q,i)=>`
+        <div style="border-top:1px solid #f3f4f6;padding:10px 0">
+          <button onclick="var d=G('cd${i}');var a=this.querySelector('span');if(d.style.display==='none'){d.style.display='block';a.textContent='∨'}else{d.style.display='none';a.textContent='›'}" style="width:100%;background:none;border:none;display:flex;align-items:center;gap:8px;text-align:left;padding:0">
+            <span style="color:${t.p};font-size:15px;flex-shrink:0">›</span>
+            <span style="font-size:14px;line-height:1.5">${['ক','খ','গ','ঘ'][i]}. ${q}</span>
+          </button>
+          <div id="cd${i}" style="display:none;padding:8px 24px 0">${!ST.prem?`<div style="background:#fef3c7;border-radius:10px;padding:10px 14px;font-size:13px;color:#92400e;font-weight:600">🔒 উত্তর দেখতে প্রিমিয়াম প্রয়োজন।</div>`:`<div style="background:#d1fae5;border-radius:10px;padding:10px 14px;font-size:13px;color:#065f46">✅ পাঠ্যপুস্তকের সংশ্লিষ্ট অধ্যায় থেকে উত্তর লিখুন।</div>`}</div>
+        </div>`).join('')}
+    </div></div>`);
+  }
+}
+function ansM(qi,oi,correct){
+  if(ST.mans[qi]!==undefined)return;
+  ST.mans[qi]=oi;
+  [0,1,2,3].forEach(i=>{
+    const b=G('o'+qi+'-'+i),l=G('ol'+qi+'-'+i);if(!b)return;
+    b.onclick=null;
+    if(i===correct){b.style.background='#d1fae5';b.style.border='1.5px solid #0e9f6e';b.style.color='#065f46';l.style.background='#0e9f6e';l.style.color='#fff';}
+    else if(i===oi){b.style.background='#fee2e2';b.style.border='1.5px solid #e02424';b.style.color='#991b1b';l.style.background='#e02424';l.style.color='#fff';}
+  });
+}
+
+// ===== MESSENGER =====
+function openMsg(){
+  const t=T();
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;background:#f0f4ff;z-index:600;display:flex;flex-direction:column;max-width:430px;left:50%;transform:translateX(-50%)';
+  d.innerHTML=`<div style="background:${t.p};padding:14px 16px;color:#fff;display:flex;align-items:center;gap:10px">
+    <button onclick="this.closest('div').remove()" class="bbtn">‹</button>
+    <div><div style="font-weight:700;font-size:15px">সাপোর্ট মেসেঞ্জার</div><div style="font-size:11px;opacity:.8">সাধারণত ১ ঘণ্টার মধ্যে উত্তর</div></div>
+  </div>
+  <div id="mll" style="flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px"></div>
+  <div style="padding:8px 12px;background:#fff;border-top:1px solid #e5e7eb;display:flex;gap:8px">
+    <input id="mii" placeholder="মেসেজ লিখুন..." style="flex:1;padding:10px 14px;border-radius:24px;border:1.5px solid #e5e7eb;font-size:14px;outline:none" onkeydown="if(event.key==='Enter')sMsgFn()">
+    <button onclick="sMsgFn()" style="width:42px;height:42px;border-radius:50%;background:${t.p};border:none;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center">➤</button>
+  </div>`;
+  document.body.appendChild(d);
+  renderMsgs();
+}
+function renderMsgs(){
+  const ml=G('mll');if(!ml)return;
+  const t=T();
+  ml.innerHTML=ST.msgs.map(m=>`<div style="display:flex;justify-content:${m.f==='u'?'flex-end':'flex-start'}">
+    <div style="background:${m.f==='u'?t.p:'#fff'};color:${m.f==='u'?'#fff':'#111827'};border-radius:${m.f==='u'?'16px 16px 4px 16px':'16px 16px 16px 4px'};padding:10px 14px;max-width:75%;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:14px">
+      ${m.m}<div style="font-size:10px;opacity:.6;margin-top:4px;text-align:right">${m.t}</div>
+    </div></div>`).join('');
+  ml.scrollTop=ml.scrollHeight;
+}
+function sMsgFn(){
+  const inp=G('mii');if(!inp||!inp.value.trim())return;
+  const tm=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  ST.msgs.push({f:'u',m:inp.value,t:tm});inp.value='';renderMsgs();
+  setTimeout(()=>{ST.msgs.push({f:'s',m:'আপনার বার্তা পেয়েছি। শীঘ্রই সহায়তা করা হবে।',t:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});renderMsgs();},1000);
+}
+
+// ===== EXAMS =====
+function buildExams(){
+  const t=T();
+  let exHtml=`<div style="font-weight:700;font-size:18px;margin-bottom:4px">পরীক্ষা সমূহ</div>
+  <div style="width:40px;height:3px;background:${t.p};border-radius:2px;margin-bottom:14px"></div>
+  <div class="chiprow" style="margin-bottom:16px">${YEARS.map(y=>`<button class="chip" style="background:${y==='2025'?t.p:'#fff'};color:${y==='2025'?'#fff':t.p};border-color:${y==='2025'?t.p:'#e5e7eb'}" onclick="document.querySelectorAll('#ex-chips .chip').forEach(b=>{b.style.background='#fff';b.style.color='${t.p}';b.style.borderColor='#e5e7eb'});this.style.background='${t.p}';this.style.color='#fff';this.style.borderColor='${t.p}'">${y}</button>`).join('')}</div>
+  <div id="ex-bgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"></div>
+  <div id="ex-subs" style="display:none"></div>`;
+  render(exHtml);
+  G('ex-bgrid').innerHTML=BOARDS.map((b,i)=>`<button onclick="exBoard('${b}')" style="background:#fff;border-radius:14px;padding:14px 12px;border:none;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.06);width:100%">
+    <div style="height:3px;background:${BC[i]};margin-bottom:10px;border-radius:2px"></div>
+    <div style="font-weight:700;font-size:14px">${b}</div>
+  </button>`).join('');
+}
+function exBoard(b){
+  const t=T();
+  G('ex-bgrid').style.display='none';
+  const es=G('ex-subs');es.style.display='block';
+  es.innerHTML=`<button onclick="G('ex-bgrid').style.display='grid';G('ex-subs').style.display='none'" style="background:none;border:none;color:${t.p};font-weight:600;margin-bottom:12px;font-size:14px;cursor:pointer">← ${b}</button>`+
+  SUBS_LIST.map(s=>`<div style="background:#fff;border-radius:14px;padding:13px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)">
+    <div style="width:38px;height:38px;border-radius:12px;background:${s.c};display:flex;align-items:center;justify-content:center;font-size:18px">${s.e}</div>
+    <div style="flex:1"><div style="font-weight:700;font-size:14px">${s.n} ${s.t||''}</div><div style="font-size:12px;color:#6b7280">MCQ + CQ</div></div>
+    <span style="color:${t.p};font-size:18px">›</span>
+  </div>`).join('');
+}
+
+// ===== SUBSCRIPTION =====
+function buildSub(){
+  const t=T();
+  const plans=[{n:"১ মাস",p:149},{n:"৩ মাস",p:399,pop:true},{n:"বার্ষিক",p:999}];
+  const fp=p=>ST.disc===100?0:Math.round(p*(1-ST.disc/100));
+  const selP=ST.selPlan||1;
+
+  render(`
+  ${ST.prem&&ST.disc===100?
+  `<div style="background:linear-gradient(135deg,#065f46,#0e9f6e);border-radius:20px;padding:20px;color:#fff;text-align:center;margin-bottom:20px">
+    <div style="font-size:40px;margin-bottom:8px">🎉</div>
+    <div style="font-weight:800;font-size:18px">আপনি প্রিমিয়াম সদস্য!</div>
+    <div style="opacity:.85;font-size:14px;margin-top:6px">সকল বিষয়ে সম্পূর্ণ বিনামূল্যে অ্যাক্সেস</div>
+  </div>`:
+  `<div style="background:linear-gradient(135deg,${t.p},${t.d});border-radius:20px;padding:20px;color:#fff;margin-bottom:20px">
+    <div style="font-weight:800;font-size:17px">SSC 28 Batch Premium</div>
+    <div style="opacity:.85;font-size:13px;margin-top:4px">সকল সুবিধা একসাথে পান</div>
+  </div>`}
+  <div class="card">
+    <div style="font-weight:700;font-size:15px;margin-bottom:12px">✨ প্রিমিয়াম সুবিধা</div>
+    ${["সকল বিষয়ের পূর্ণাঙ্গ এক্সেস","বোর্ড প্রশ্নের সমাধান","শীর্ষস্থানীয় স্কুল প্রশ্নের সমাধান","টেস্ট পেপার ২০২৮","কলেজ ভর্তি পরীক্ষার প্রশ্নের সমাধান","অধ্যায় ভিত্তিক প্রস্তুতি","ভিডিও লেকচার অ্যাক্সেস"].map((f,i,a)=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0;${i<a.length-1?'border-bottom:1px solid #f3f4f6':''}">
+      <div style="width:26px;height:26px;border-radius:50%;background:${t.p};display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:800;flex-shrink:0">✓</div>
+      <span style="font-size:14px">${f}</span>
+    </div>`).join('')}
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+    ${plans.map((p,i)=>`<button onclick="ST.selPlan=${i};buildSub()" style="background:${i===selP?t.p:'#fff'};border:2px solid ${i===selP?t.p:'#e5e7eb'};border-radius:14px;padding:12px 8px;position:relative">
+      ${p.pop?`<div style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:#ff6b35;color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:10px;white-space:nowrap">জনপ্রিয়</div>`:''}
+      <div style="font-weight:700;font-size:13px;color:${i===selP?'#fff':'#111827'}">${p.n}</div>
+      <div style="font-weight:800;font-size:15px;color:${i===selP?'#fff':t.p};margin-top:4px">৳${fp(p.p)}</div>
+    </button>`).join('')}
+  </div>
+  <div class="card">
+    <div style="font-weight:700;font-size:14px;margin-bottom:10px">🎟️ কুপন কোড ব্যবহার করুন</div>
+    <div style="background:#f9fafb;border:2px dashed ${ST.cst==='invalid'?'#e02424':t.p};border-radius:12px;padding:12px 14px;display:flex;gap:8px;align-items:center;margin-bottom:10px">
+      <span style="font-size:20px">🎫</span>
+      <input id="coup-inp" value="" placeholder="কুপন কোড এখানে লিখুন" style="flex:1;background:none;border:none;font-size:14px;outline:none;font-weight:600;letter-spacing:1px;color:#111827" oninput="ST.coup=this.value.toUpperCase();this.value=ST.coup">
+      <button onclick="applyCoup()" style="background:${t.p};color:#fff;border:none;border-radius:10px;padding:8px 14px;font-weight:700;font-size:13px;white-space:nowrap">প্রয়োগ</button>
+    </div>
+    <div style="font-size:12px;color:#9ca3af;text-align:center;margin-bottom:8px">বিশেষ ছাড়ের কোড ব্যবহার করুন</div>
+    ${ST.cst==='full'?`<div style="color:#065f46;background:#d1fae5;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px"><span>🎉</span>কুপন প্রয়োগ হয়েছে — ${ST.disc}% ছাড়!</div>`:''}
+    ${ST.cst==='half'?`<div style="color:#92400e;background:#fef3c7;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px"><span>✅</span>${ST.disc}% ছাড় সফলভাবে প্রয়োগ হয়েছে!</div>`:''}
+    ${ST.cst==='invalid'?`<div style="color:#991b1b;background:#fee2e2;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px"><span>❌</span>ভুল কুপন কোড। আবার চেষ্টা করুন।</div>`:''}
+  </div>
+  ${!ST.prem?`<button onclick="openPayMod(${plans[selP].p},ST.disc)" style="width:100%;background:linear-gradient(135deg,${t.p},#0e9f6e);color:#fff;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:800;margin-bottom:8px">👑 সাবস্ক্রিপশন কিনুন — ৳${fp(plans[selP].p)}</button>`:''}
+  `);
+}
+function applyCoup(){
+  const c=(ST.coup||'').trim().toUpperCase();
+  const disc=COUPONS[c];
+  if(disc!==undefined){
+    ST.disc=disc;
+    if(disc===100){ST.prem=true;ST.cst='full';notif('🎉 কুপন সফল! ১০০% বিনামূল্যে অ্যাক্সেস!');}
+    else{ST.cst='half';notif(`✅ কুপন সফল! ${disc}% ছাড় প্রযোজ্য!`);}
+  } else {ST.cst='invalid';notif('❌ ভুল কুপন কোড');}
+  saveState();
+  buildSub();
+}
+function openPayMod(price,disc){
+  const fp=disc===100?0:Math.round(price*(1-disc/100));
+  G('pay-amt-val').textContent='৳ '+fp;
+  G('paymod').classList.remove('hidden');
+}
+function closePayMod(){G('paymod').classList.add('hidden');}
+function payClick(method){
+  const names={bkash:'bKash',bank:'ব্যাংক ট্রান্সফার',card:'ক্রেডিট কার্ড'};
+  notif(`${names[method]} পেমেন্ট শীঘ্রই চালু হবে!`);
+  closePayMod();
+}
+
+// ===== MORE =====
+function buildMore(){
+  const t=T();
+  render(`
+  <div style="background:linear-gradient(135deg,${t.p},${t.d});border-radius:16px;padding:16px;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:12px">
+    <div style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800">${(ST.user?.name||'?')[0].toUpperCase()}</div>
+    <div><div style="font-weight:800;font-size:17px">${ST.user?.name||''}</div><div style="opacity:.8;font-size:13px">${ST.estr||'Commerce'} • SSC 2028</div></div>
+  </div>
+  <div class="card">
+    <div style="font-weight:800;font-size:15px;margin-bottom:14px">📁 আমার আইটেম</div>
+    ${[{i:"💬",l:"মেসেঞ্জার",f:"openMsg()"},{i:"📚",l:"মাই সাবজেক্ট",f:"notif('শীঘ্রই আসছে!')"},{i:"▶️",l:"প্রস্তুতি গাইডলাইন",f:"notif('শীঘ্রই আসছে!')"}].map((item,i,a)=>`
+    <button onclick="${item.f}" style="width:100%;background:none;border:none;display:flex;align-items:center;justify-content:space-between;padding:11px 0;${i<a.length-1?'border-bottom:1px solid #f3f4f6':''}">
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#111827"><span style="font-size:18px">${item.i}</span>${item.l}</div>
+      <span style="color:#9ca3af">›</span>
+    </button>`).join('')}
+  </div>
+  <div class="card">
+    <div style="font-weight:800;font-size:15px;margin-bottom:14px">⚙️ সেটিংস</div>
+    <div style="padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #f3f4f6">
+      <button onclick="var p=G('tpnl'),a=G('tap');p.classList.toggle('hidden');a.textContent=p.classList.contains('hidden')?'›':'∨'" style="width:100%;background:none;border:none;display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#111827">
+          <div style="width:34px;height:34px;border-radius:10px;background:${t.p};display:flex;align-items:center;justify-content:center;font-size:16px">🎨</div>
+          <div><div style="font-weight:600">থিম কালার</div><div style="font-size:11px;color:#6b7280">${THEMES[ST.tk].n}</div></div>
+        </div>
+        <span id="tap" style="color:#9ca3af">›</span>
+      </button>
+      <div id="tpnl" class="hidden" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        ${Object.entries(THEMES).map(([k,th])=>`<button onclick="ST.tk='${k}';saveState();applyTh();buildMore();buildSub&&ST.tab==='sub'&&buildSub()" style="background:${ST.tk===k?th.p:'#f3f4f6'};border:2px solid ${ST.tk===k?th.p:'#e5e7eb'};border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px">
+          <div style="width:18px;height:18px;border-radius:50%;background:${th.p};flex-shrink:0;border:2px solid rgba(255,255,255,.5)"></div>
+          <span style="font-size:13px;font-weight:600;color:${ST.tk===k?'#fff':'#374151'}">${th.n}</span>
+          ${ST.tk===k?`<span style="margin-left:auto;color:#fff">✓</span>`:''}
+        </button>`).join('')}
+      </div>
+    </div>
+    ${[{i:"🔊",l:"সাউন্ড",k:"sound",c:t.p},{i:"📳",l:"ভাইব্রেশন",k:"vib",c:"#0e9f6e"}].map(s=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f3f4f6">
+      <div style="display:flex;align-items:center;gap:10px;font-size:14px">
+        <div style="width:34px;height:34px;border-radius:10px;background:${s.c}20;display:flex;align-items:center;justify-content:center;font-size:17px">${s.i}</div>${s.l}
+      </div>
+      <button onclick="ST['${s.k}']=!ST['${s.k}'];this.style.background=ST['${s.k}']?'${s.c}':'#d1d5db';this.querySelector('.tdot').style.left=ST['${s.k}']?'23px':'3px';notif((ST['${s.k}']?'চালু':'বন্ধ')+' হয়েছে')" class="tsw" style="background:${ST[s.k]?s.c:'#d1d5db'}">
+        <div class="tdot" style="left:${ST[s.k]?'23px':'3px'}"></div>
+      </button>
+    </div>`).join('')}
+  </div>
+  <div class="card">
+    <div style="font-weight:800;font-size:15px;margin-bottom:14px">👤 প্রোফাইল সম্পাদনা</div>
+    ${[{l:"নাম",id:"pr-nm",v:ST.ename},{l:"মোবাইল",id:"pr-mb",v:ST.emob}].map(f=>`
+    <div style="margin-bottom:12px">
+      <label style="font-size:12px;font-weight:600;color:#6b7280;display:block;margin-bottom:4px">${f.l}</label>
+      <input id="${f.id}" value="${f.v}" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e5e7eb;font-size:14px;outline:none">
+    </div>`).join('')}
+    <div style="margin-bottom:12px">
+      <label style="font-size:12px;font-weight:600;color:#6b7280;display:block;margin-bottom:4px">বিভাগ</label>
+      <select id="pr-str" style="width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #e5e7eb;font-size:14px;outline:none;background:#fff">
+        <option ${ST.estr==='Commerce'?'selected':''}>Commerce</option>
+        <option ${ST.estr==='Science'?'selected':''}>Science</option>
+        <option ${ST.estr==='Arts'?'selected':''}>Arts</option>
+      </select>
+    </div>
+    <button onclick="savePr()" style="width:100%;background:${t.p};color:#fff;border:none;border-radius:12px;padding:12px;font-weight:700">সংরক্ষণ করুন</button>
+  </div>
+  <button onclick="doLogout()" style="width:100%;background:#fee2e2;color:#991b1b;border:none;border-radius:14px;padding:14px;font-weight:700;margin-bottom:20px">🚪 লগআউট</button>
+  `);
+}
+function savePr(){
+  ST.ename=G('pr-nm').value;ST.emob=G('pr-mb').value;ST.estr=G('pr-str').value;
+  if(ST.user)ST.user.name=ST.ename;
+  G('u-av').textContent=ST.ename[0]?.toUpperCase()||'?';
+  G('u-nm').textContent=ST.ename;
+  G('u-st').textContent=`${ST.estr} • SSC 2028`;
+  saveState();
+  notif('✅ প্রোফাইল আপডেট হয়েছে!');
+  buildMore();
+}
+function doLogout(){
+  ST.user=null;
+  localStorage.removeItem('ssa_state');
+  G('scr-app').classList.add('hidden');
+  G('scr-login').classList.remove('hidden');
+  G('l-name').value='';G('l-mob').value='';
+}
+
+// ===== INIT =====
+// Auto-login if saved session exists
+if(ST.user){
+  startApp();
+} else {
+  G('scr-login').style.display='flex';
+}
+</script>
+</body>
+</html>
